@@ -1,0 +1,26 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Segredos e estado local. Nunca versionar.
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+client_secret.json
+client_secret*.json
+token.json
+token*.json
+queue.yaml
+publish-log.jsonl
+*.tmp
+tests/_tmp_media/
+tests/_tmp_cli/
+tests/_tmp_queue/
+tests/_tmp_log/
