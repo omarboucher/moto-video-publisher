@@ -1,0 +1,37 @@
+# EXEMPLO — dados fictícios, não é um vídeo real.
+# O programa recusa este item (example: true) mesmo que alguém mude approved para true.
+# Copie para queue.yaml, apague example e troque os caminhos antes de usar.
+# publish_at sem fuso é horário de Brasília (America/Sao_Paulo).
+
+defaults:
+  # Handle do canal, sem @. Se estiver preenchido, publish recusa outra conta.
+  # Também pode vir da variável EXPECTED_HANDLE ou de --expected-handle.
+  expected_handle: seucanal
+  category: Sports
+  privacy: private
+  language: pt-BR
+  made_for_kids: false
+  timezone: America/Sao_Paulo
+
+items:
+  - id: exemplo-trilha-serra
+    example: true
+    short: false
+    approved: false
+    approved_by: null
+    approved_at: null
+    video_path: 'D:\videos\aprovado\vídeo final.mp4'
+    title: 'EXEMPLO — não publicar — Trilha na Serra'
+    description: |
+      Este texto é só um modelo da descrição.
+      Troque pelo vídeo real, com o que aconteceu na trilha.
+    tags:
+      - enduro
+      - trilha
+      - motosempre
+    category: Sports
+    thumbnail_path: null
+    privacy: private
+    publish_at: '2026-12-20T18:00:00'
+    made_for_kids: false
+    language: pt-BR
