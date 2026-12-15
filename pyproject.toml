@@ -7,7 +7,7 @@ name = "motosempre-publisher"
 version = "1.0.0"
 description = "Publica no YouTube só vídeos que uma pessoa aprovou (YouTube Data API v3)."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.13"
 dependencies = [
   "google-api-python-client>=2.149.0",
   "google-auth-oauthlib>=1.2.1",
