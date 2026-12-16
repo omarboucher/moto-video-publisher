@@ -29,8 +29,10 @@ def load_credentials(token_path: Path, client_secrets: Path):
     if creds and creds.expired and creds.refresh_token:
         from google.auth.transport.requests import Request
 
+        from motosempre_publisher.tls_groups import hybrid_requests_session
+
         try:
-            creds.refresh(Request())
+            creds.refresh(Request(hybrid_requests_session()))
         except Exception as exc:
             message = redact(str(exc))
             raise PublisherError(
@@ -49,6 +51,8 @@ def load_credentials(token_path: Path, client_secrets: Path):
         )
     from google_auth_oauthlib.flow import InstalledAppFlow
 
+    from motosempre_publisher.tls_groups import prepare_requests_session
+
     print(
         "Abrindo o navegador para autorizar o canal. "
         "Entre com a conta Google dona do canal configurado em expected_handle. "
@@ -57,6 +61,7 @@ def load_credentials(token_path: Path, client_secrets: Path):
     )
     try:
         flow = InstalledAppFlow.from_client_secrets_file(str(client_secrets), list(SCOPES))
+        prepare_requests_session(flow.oauth2session)
         creds = flow.run_local_server(port=0, open_browser=True, prompt="consent")
     except Exception as exc:
         message = redact(str(exc))
@@ -73,6 +78,9 @@ def load_credentials(token_path: Path, client_secrets: Path):
 def build_youtube(creds):
     from googleapiclient.discovery import build
 
+    from motosempre_publisher.tls_groups import install_httplib2_hybrid_group
+
+    install_httplib2_hybrid_group()
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 

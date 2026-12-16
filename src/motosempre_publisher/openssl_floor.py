@@ -1,8 +1,9 @@
 """Require the interpreter's OpenSSL to be 3.5 or newer.
 
 OpenSSL 3.5 puts the hybrid group X25519MLKEM768 first in the default TLS 1.3
-group list. httplib2 and urllib3 build an ssl.SSLContext and do not choose
-groups, so they inherit that list. This module only reads ssl.OPENSSL_VERSION_INFO.
+group list. On Python 3.13 and 3.14, httplib2 and requests inherit that list.
+On Python 3.15 or newer, tls_groups.py calls SSLContext.set_groups so those
+clients offer only X25519MLKEM768. This module only reads ssl.OPENSSL_VERSION_INFO.
 """
 
 from __future__ import annotations

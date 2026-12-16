@@ -24,7 +24,7 @@
 
 ## Instalação no Windows
 
-PowerShell e um Python ligado ao OpenSSL 3.5 ou mais novo. No Windows, o instalador do python.org a partir do 3.13.16, ou do 3.14.8, traz esse OpenSSL. O httplib2 e o urllib3 usam o TLS padrão desse Python e herdam o grupo híbrido X25519MLKEM768. Se a execução de scripts estiver bloqueada, o `Bypass` abaixo vale só para esta janela:
+PowerShell e um Python ligado ao OpenSSL 3.5 ou mais novo. No Windows, o instalador do python.org a partir do 3.13.16, ou do 3.14.8, traz esse OpenSSL. No Python 3.13 e 3.14, o httplib2 e o requests herdam a lista padrão desse OpenSSL: o grupo híbrido X25519MLKEM768 vem primeiro e os grupos clássicos continuam disponíveis. No Python 3.15 ou mais novo, os dois clientes oferecem só X25519MLKEM768. Se a execução de scripts estiver bloqueada, o `Bypass` abaixo vale só para esta janela:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
@@ -285,7 +285,7 @@ Site: [motosempre.com.br](https://www.motosempre.com.br/) · YouTube: [@motosemp
 
 ### Setup
 
-Windows, PowerShell, and a Python linked to OpenSSL 3.5 or newer. The python.org installers from 3.13.16 and from 3.14.8 ship that OpenSSL. httplib2 and urllib3 use that Python's default TLS and inherit the hybrid group X25519MLKEM768.
+Windows, PowerShell, and a Python linked to OpenSSL 3.5 or newer. The python.org installers from 3.13.16 and from 3.14.8 ship that OpenSSL. On Python 3.13 and 3.14, httplib2 and requests inherit that OpenSSL's default group list: X25519MLKEM768 comes first and the classical groups stay available. On Python 3.15 or newer, both clients offer only X25519MLKEM768.
 
 ```powershell
 py -3.14 -m venv .venv
