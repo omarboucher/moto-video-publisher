@@ -24,19 +24,20 @@
 
 ## Instalação no Windows
 
-PowerShell, Python 3.9 ou mais novo. Se a execução de scripts estiver bloqueada, o `Bypass` abaixo vale só para esta janela:
+PowerShell e um Python ligado ao OpenSSL 3.5 ou mais novo. No Windows, o instalador do python.org a partir do 3.13.16, ou do 3.14.8, traz esse OpenSSL. O httplib2 e o urllib3 usam o TLS padrão desse Python e herdam o grupo híbrido X25519MLKEM768. Se a execução de scripts estiver bloqueada, o `Bypass` abaixo vale só para esta janela:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-py -3 -m venv .venv
+py -3.14 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 pip install -e .
+python -c "import ssl; print(ssl.OPENSSL_VERSION)"
 motosempre-publisher --help
 ```
 
-Se o comando `py` não existir, use `python -m venv .venv` no lugar da segunda linha.
+A linha do `ssl.OPENSSL_VERSION` tem de mostrar 3.5 ou mais novo. Se mostrar uma versão anterior, o programa para e explica. Se o comando `py` não existir, use `python -m venv .venv` no lugar de `py -3.14 -m venv .venv`, com um Python que já esteja no OpenSSL 3.5.
 
 Dependências, de propósito poucas: `google-api-python-client`, `google-auth-oauthlib`, `google-auth-httplib2` e `PyYAML`.
 
@@ -284,15 +285,18 @@ Site: [motosempre.com.br](https://www.motosempre.com.br/) · YouTube: [@motosemp
 
 ### Setup
 
-Windows, Python 3.9+, PowerShell:
+Windows, PowerShell, and a Python linked to OpenSSL 3.5 or newer. The python.org installers from 3.13.16 and from 3.14.8 ship that OpenSSL. httplib2 and urllib3 use that Python's default TLS and inherit the hybrid group X25519MLKEM768.
 
 ```powershell
-py -3 -m venv .venv
+py -3.14 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 pip install -e .
+python -c "import ssl; print(ssl.OPENSSL_VERSION)"
 ```
+
+`ssl.OPENSSL_VERSION` must print 3.5 or newer. An older OpenSSL stops the program before it uploads.
 
 In Google Cloud, once:
 

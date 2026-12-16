@@ -3,6 +3,7 @@ import _bootstrap  # noqa: F401
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 from fakes import BombYouTube
 
@@ -38,6 +39,10 @@ class DryRunTests(unittest.TestCase):
         self.assertIn("2026-12-20T21:00:00Z", outcome.message)
         self.assertIn("Trilha na serra", outcome.message)
 
+    @patch(
+        "motosempre_publisher.openssl_floor.ssl.OPENSSL_VERSION_INFO",
+        (3, 5, 0, 0, 0),
+    )
     def test_cli_dry_run_does_not_need_credentials(self):
         folder = Path(__file__).resolve().parent / "_tmp_cli"
         folder.mkdir(exist_ok=True)
@@ -76,6 +81,10 @@ class DryRunTests(unittest.TestCase):
         )
         self.assertEqual(code, 0)
 
+    @patch(
+        "motosempre_publisher.openssl_floor.ssl.OPENSSL_VERSION_INFO",
+        (3, 5, 0, 0, 0),
+    )
     def test_cli_refuses_unapproved_without_credentials(self):
         folder = Path(__file__).resolve().parent / "_tmp_cli"
         folder.mkdir(exist_ok=True)

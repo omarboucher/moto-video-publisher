@@ -15,6 +15,7 @@ from motosempre_publisher.errors import (
     QuotaExceededError,
     ValidationError,
 )
+from motosempre_publisher.openssl_floor import ensure_openssl_version
 from motosempre_publisher.paths import (
     configure_stdio,
     resolve_log_path,
@@ -502,9 +503,10 @@ def cmd_thumbnail(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     configure_stdio()
-    parser = build_parser()
-    args = parser.parse_args(argv)
     try:
+        ensure_openssl_version()
+        parser = build_parser()
+        args = parser.parse_args(argv)
         return int(args.func(args))
     except KeyboardInterrupt:
         print("\nInterrompido. Se o vídeo não ganhou um id na fila, pode rodar publish de novo.", file=sys.stderr)

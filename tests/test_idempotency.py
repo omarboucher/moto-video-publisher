@@ -2,6 +2,7 @@ import _bootstrap  # noqa: F401
 
 import unittest
 from datetime import datetime, timezone
+from unittest.mock import patch
 
 from fakes import BombYouTube, FakeYouTube, media_factory
 
@@ -32,6 +33,10 @@ class IdempotencyTests(unittest.TestCase):
         self.assertIn("abc123XYZ09", outcome.message)
         self.assertIn("Nada foi enviado", outcome.message)
 
+    @patch(
+        "motosempre_publisher.openssl_floor.ssl.OPENSSL_VERSION_INFO",
+        (3, 5, 0, 0, 0),
+    )
     def test_cli_skips_existing_video_without_credentials(self):
         from pathlib import Path
 
